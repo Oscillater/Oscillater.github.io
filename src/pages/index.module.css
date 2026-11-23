@@ -27,9 +27,3 @@
 .hero__subtitle{
   font-size:2em;
 }
-.waveAnimation {
-  position: absolute;
-  bottom: 0;
-  left:0;
-  height: 200px; /* Adjust height as needed */
-}

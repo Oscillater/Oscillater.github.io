@@ -1,14 +1,14 @@
 {
-  "totalWords": 514853,
-  "totalChars": 756561,
-  "lastUpdated": "2026-09-20T03:48:25.671Z",
+  "totalWords": 543663,
+  "totalChars": 789598,
+  "lastUpdated": "2026-11-23T14:04:11.106Z",
   "blog": {
-    "count": 90,
-    "words": 184006
+    "count": 99,
+    "words": 212816
   },
   "techNotes": {
-    "count": 5,
-    "words": 10279
+    "count": 6,
+    "words": 11990
   },
   "docs": {
     "gewu": {
