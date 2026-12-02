@@ -20,7 +20,20 @@
   --ifm-color-primary-lightest: #4dcaff;
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
-  font-family: "Montserrat","Serif";
+
+  /* ---- 字体 ----
+     全站只认这两个 token，别处不要再硬写字体栈。
+     --lc-serif：自带思源宋体 SC（真字重 200–900），系统宋体/华文宋体兜底。
+     以前标题栈首写 "STZhongsong" / "SimHei"，两者的中文 Windows 都有，
+     于是自带的思源宋体永远轮不到，700 的字重只能靠伪粗，笔画糊成一团。 */
+  --lc-serif: "Serif", "Songti SC", "STSong", "SimSun", serif;
+  --lc-sans: "Montserrat", "Serif";
+  /* 禁止伪粗/伪斜：系统中文字体大多只有 Regular，合成粗体在大字号下很难看 */
+  font-synthesis: none;
+  /* 这里必须保留直接的字体引用：Docusaurus 3.5 的生产压缩器
+     无法追踪 CSS 变量中的 font-family，会误删仅由变量引用的 @font-face。
+     组件仍可使用上面的字体变量；此处与 --lc-sans 保持一致。 */
+  font-family: "Montserrat", "Serif";
 }
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */

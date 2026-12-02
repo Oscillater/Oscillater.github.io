@@ -31,9 +31,11 @@
 
 .waveTitleLarge {
   margin: 0 0 1.5rem;
-  font-family: "STZhongsong", "Noto Serif SC", "SimHei", "Serif";
+  font-family: var(--lc-serif);
   font-size: clamp(2rem, 4.5vw, 2.75rem);
-  font-weight: 900;
+  /* 与首页三个入口同一档粗细 */
+  font-weight: 700;
+  letter-spacing: 0.04em;
   color: var(--ifm-color-emphasis-900);
 }
 
@@ -242,7 +244,7 @@
   left: 0.5rem;
   font-size: 3rem;
   color: var(--ifm-color-primary-light);
-  font-family: "Montserrat", "Serif";
+  font-family: var(--lc-sans);
   opacity: 0.3;
   line-height: 1;
 }
@@ -254,7 +256,7 @@
   right: 0.5rem;
   font-size: 3rem;
   color: var(--ifm-color-primary-light);
-  font-family: "Montserrat", "Serif";
+  font-family: var(--lc-sans);
   opacity: 0.3;
   line-height: 1;
 }

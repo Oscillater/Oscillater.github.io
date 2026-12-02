@@ -7,7 +7,7 @@
 }
 
 .sectionTitle {
-  font-family: "Montserrat", "Serif";
+  font-family: var(--lc-sans);
   font-size: 1.5rem;
   font-weight: 600;
   color: var(--ifm-color-emphasis-900);
@@ -98,7 +98,7 @@
   margin: 0;
   font-size: 1.8rem;
   font-weight: 600;
-  font-family: 'Serif';
+  font-family: var(--lc-serif);
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
@@ -109,7 +109,7 @@
 .description {
   color: var(--ifm-color-content-secondary);
   font-size: 1.1rem;
-  font-family: 'Serif';
+  font-family: var(--lc-serif);
   margin-bottom: 1.5rem;
   line-height: 1.6;
 }

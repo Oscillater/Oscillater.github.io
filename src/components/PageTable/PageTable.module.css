@@ -40,7 +40,7 @@
     background: var(--ifm-color-emphasis-200);
 }
 .name {
-    font-family: 'STZhongsong';
+    font-family: var(--lc-serif);
     display: block;
     max-width: 100%;
     white-space: nowrap;

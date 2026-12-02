@@ -1,6 +1,6 @@
 
 .heroBanner {
-    font-family: "Montserrat", "Serif";
+    font-family: var(--lc-sans);
     padding: 4rem 0;
     text-align: center;
     position: relative;
@@ -10,7 +10,7 @@
 
 .hero__title {
   text-align: center;
-  font-family: "Montserrat", "Serif";
+  font-family: var(--lc-sans);
   font-size:5vw;
   font-weight:normal;
 }

@@ -1,0 +1,46 @@
+/* hero banner 下沿的三道波：纯 CSS 平移，靠合成器跑 */
+
+.heroWaves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(110px, 20vw, 190px);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.band {
+  position: absolute;
+  inset: 0;
+  animation-name: heroWaveDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.band svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* 两倍宽：平移一个波长时右侧始终还有内容 */
+  width: 200%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes heroWaveDrift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--drift, -25%), 0, 0);
+  }
+}
+
+/* 关掉动效时保留静态波形（不隐藏，波形本身是 banner 的一部分） */
+@media (prefers-reduced-motion: reduce) {
+  .band {
+    animation: none;
+  }
+}

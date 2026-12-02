@@ -24,7 +24,7 @@
 }
 
 .title {
-  font-family: "Montserrat", "Serif";
+  font-family: var(--lc-sans);
   font-size: 2.25rem;
   font-weight: 600;
   color: var(--ifm-color-emphasis-900);

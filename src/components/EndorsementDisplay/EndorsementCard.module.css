@@ -10,7 +10,7 @@
 }
 
 .quote {
-  font-family: "Montserrat", "Serif";
+  font-family: var(--lc-sans);
   font-size: 1rem;
   line-height: 1.7;
   color: var(--ifm-color-emphasis-800);

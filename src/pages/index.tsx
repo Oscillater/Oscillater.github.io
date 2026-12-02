@@ -3,6 +3,7 @@ import Link from "@docusaurus/Link";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import Layout from "@theme/Layout";
 import HomepageFeatures from "@site/src/components/HomepageFeatures";
+import HeroWaves from "@site/src/components/HeroWaves";
 import Heading from "@theme/Heading";
 import { motion } from "framer-motion";
 import styles from "./index.module.css";
@@ -34,6 +35,8 @@ function HomepageHeader({
           <p className={styles.hero__subtitle}>{siteConfig.tagline}</p>
         </motion.div>
       </motion.div>
+      {/* banner 下沿的三道液动波：装饰，不上交互 */}
+      <HeroWaves />
     </header>
   );
 }

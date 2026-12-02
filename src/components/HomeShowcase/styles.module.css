@@ -1,61 +1,67 @@
-/* 「格物 / 致知 / 有所得」滚动展示区 */
-
-/* ---- 布局 ---- */
+/* 「格物 / 致知 / 有所得」：三节完全同构——标题在左、这一节自己的地层在右。
+   三节用同一套比例（3 : 9），地层铺满右栏，左右边缘因此落在同两条竖线上。 */
 
 .showcase {
-  padding: 1rem 0 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 3vw, 2.5rem) 1.5rem clamp(2rem, 3.5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3.25rem);
 }
 
 .section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  max-width: 1100px;
-  margin: 0 auto;
-  /* 竖向留白随视口收缩,小屏不至于太空、大屏不至于太挤 */
-  padding: clamp(2.25rem, 4vw, 3.5rem) 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  column-gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  align-items: start;
 }
 
-/* 板块之间的竖向留白:下一块不再叠加 padding-top(否则两块 padding 相加,间隔过大) */
-.section + .section {
-  padding-top: 0;
+/* 格物 / 致知 并排：每块占一半，块内仍是「标题左、地层右」 */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  align-items: start;
 }
 
-/* 偶数板块左右互换，形成滚动节奏 */
-.reverse {
-  flex-direction: row-reverse;
+.pair .section {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 2fr);
+  column-gap: clamp(0.75rem, 1.6vw, 1.25rem);
 }
 
-/* ---- 标题区 ---- */
+/* 并排时只收紧字距；标题字号与「有所得」保持同一档 */
+.pair .intro {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
 
+/* 左边标题栏：标题在上、一句话在下 */
 .header {
-  position: relative;
-  z-index: 2;
-  flex-shrink: 0;
-  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: var(--first-amp, 10px);
 }
 
-.reverse .header {
-  text-align: right;
-}
-
-.bigTitle {
-  margin: 0 0 1.75rem;
-  font-family: "STZhongsong", "Noto Serif SC", "SimHei", "Serif";
-  font-size: clamp(3rem, 7vw, 4.5rem);
-  font-weight: 900;
-  line-height: 1.15;
-  color: var(--ifm-color-emphasis-900);
-}
-
-/* 大标题即入口（点字跳转），字底一道波浪线，与主视觉同语言 */
 .titleLink {
   position: relative;
   display: inline-block;
-  color: inherit;
   text-decoration: none;
+  color: var(--ifm-color-emphasis-900);
+  font-family: var(--lc-serif);
+  /* 思源宋体 700 是真字重；900 笔画会糊、字怀被压死 */
+  font-weight: 700;
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
   transform: rotate(-1.2deg);
+  transition: color 0.2s ease;
+}
+
+/* 「致知」单独顺时针微倾，其余逆时针 */
+.pair .section:nth-child(2) .titleLink {
+  transform: rotate(0.8deg);
 }
 
 .titleLink:hover {
@@ -85,141 +91,150 @@
   stroke-opacity: 1;
 }
 
-/* 一句话介绍：疏排、轻微歪斜（旋转放内层，避免被入场动画的 transform 覆盖） */
 .intro {
-  display: inline-block;
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 0.92rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   color: var(--ifm-color-emphasis-600);
-}
-
-.introInner {
-  display: inline-block;
   transform: rotate(-1deg);
+  transform-origin: left center;
 }
 
-/* ---- 波浪区 ---- */
+/* ---- 右边：地层 ---- */
 
-/*
- * .waveArea 是两套坐标的公共容器：波点/吊线用 SVG 坐标，标签用百分比定位。
- * 宽度随视口连续收缩（clamp），aspect-ratio 锁死 = viewBox 的 460/340，
- * 两套坐标才能在任意宽度下一一对应。
- */
-.waveArea {
-  position: relative;
-  z-index: 1;
-  flex-shrink: 0;
-  width: clamp(300px, 42vw, 540px);
-  aspect-ratio: 460 / 340;
-}
-
-/* 波浪向标题一侧探过去一点,从标题字底下淌出来(负边距小于 gap,不贴字) */
-.waveArea:not(.waveFromRight) {
-  margin-left: -1.5rem;
-}
-
-.waveFromRight {
-  margin-right: -1.5rem;
-}
-
-.waveSvg {
-  position: absolute;
-  inset: 0;
+.strataRow {
   width: 100%;
-  height: 100%;
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.group {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.groupLabel {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--ifm-color-emphasis-500);
+}
+
+.strata {
+  display: flex;
+  flex-direction: column;
+  /* 不裁切：上下的波要走到要不要超出 */
   overflow: visible;
+  /* 第一层的波在盒内画（否则会被侧边遮罩裁平），所以用 padding 给它留位置 */
+  padding-top: var(--first-amp, 10px);
 }
 
-.waveMain {
-  fill: none;
-  stroke: var(--ifm-color-primary);
-  stroke-opacity: 0.55;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-}
-
-.waveEcho {
-  fill: none;
-  stroke: var(--ifm-color-primary);
-  stroke-opacity: 0.22;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-}
-
-.waveDot {
-  fill: var(--ifm-color-primary);
-}
-
-.waveStem {
-  stroke: var(--ifm-color-primary);
-  stroke-opacity: 0.35;
-  stroke-width: 1;
-}
-
-/* ---- 标签 ---- */
-
-.waveTagWrap {
-  position: absolute;
-  white-space: nowrap;
-  /* 居中位移平时由 framer 的 x/y 接管（见 index.tsx），这里只作兜底 */
-  transform: translate(-50%, -50%);
-}
-
-.waveTag {
-  display: inline-flex;
+/* 一层 = 一段地层：色带 + 层名，右侧挂篇数 */
+.layer {
+  position: relative;
+  display: flex;
   align-items: center;
-  padding: 0.5rem 1.15rem;
-  background: var(--ifm-card-background-color);
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 999px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-  /* 字号随视口微缩，窄屏时标签不至撑出波浪区 */
-  font-size: clamp(0.92rem, 0.55vw + 0.62rem, 1.08rem);
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  gap: 1rem;
+  padding: 0.5rem 0.9rem;
+  min-height: calc(2.35rem + var(--layer-amp, 10px));
+  background-color: var(--layer-color);
   color: var(--ifm-color-emphasis-900);
   text-decoration: none;
-  transition: color 0.2s ease, border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: filter 0.18s ease;
 }
 
-a.waveTag:hover {
-  color: var(--ifm-color-primary);
-  border-color: var(--ifm-color-primary);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  text-decoration: none;
+/* 层界波：高度 = --layer-amp，填充本层色，向上探进上一层 */
+.edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-1 * var(--layer-amp, 10px));
+  width: 100%;
+  height: var(--layer-amp, 10px);
+  display: block;
+  overflow: visible;
+  pointer-events: none;
 }
 
-/* ---- 响应式 ---- */
-
-/* ≤900px：波浪隐藏，降级为横排标签 */
-.tagListMobile {
-  display: none;
+/* 只保留色层本身，不描边 */
+.edgeFill {
+  fill: var(--layer-color);
+  stroke: none;
 }
+
+.layerLabel {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+}
+
+.layerCount {
+  position: absolute;
+  right: 0.9rem;
+  font-family: var(--lc-sans);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(16, 34, 43, 0.55);
+}
+
+/* 波峰伸出布局盒子，视觉中心比盒子中心更高；文字和篇数一起微提 */
+.layerLabel,
+.layerCount {
+  transform: translateY(clamp(-6px, calc(var(--layer-amp, 20px) * -0.18), -3px));
+}
+
+.layer:hover {
+  filter: brightness(0.93);
+}
+
+/* 深色模式：地层是"岩芯"，保持浅色不反色 */
+[data-theme="dark"] .layer {
+  color: #10222b;
+}
+
+/* ---- 窄屏：单栏，标题在上、地层在下 ---- */
 
 @media (max-width: 900px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+  }
+
   .section,
-  .reverse {
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 2.25rem 1rem;
+  .pair .section {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.9rem;
   }
 
-  .header,
-  .reverse .header {
-    text-align: center;
+  .showcase {
+    gap: 1.75rem;
   }
 
-  .waveArea {
-    display: none;
+  .titleLink,
+  .pair .titleLink {
+    font-size: clamp(1.9rem, 8.5vw, 2.4rem);
   }
 
-  .tagListMobile {
-    display: flex;
+  .intro,
+  .pair .intro {
+    font-size: 0.88rem;
+  }
+
+  .strataRow {
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
+    gap: 1rem;
+  }
+
+  .group {
+    flex: 1 1 9rem;
   }
 }
